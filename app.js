@@ -241,7 +241,7 @@ async function loadLocation(location) {
   }
 }
 
-async function searchLocations(query) {
+async function searchLocations(query, autoLoadFirst = false) {
   elements.searchButton.disabled = true;
   setStatus("Mencari lokasi…");
   try {
@@ -261,7 +261,11 @@ async function searchLocations(query) {
       elements.results.appendChild(option);
     }
     elements.resultsWrap.hidden = false;
-    setStatus("Pilih hasil lokasi yang sesuai, lalu tekan “Pilih lokasi”.");
+    if (autoLoadFirst) {
+      await loadLocation(locations[0]);
+    } else {
+      setStatus("Pilih hasil lokasi yang sesuai, lalu tekan “Pilih lokasi”.");
+    }
   } catch (error) {
     setStatus(error instanceof Error ? error.message : "Pencarian lokasi gagal.", true);
   } finally {
@@ -280,4 +284,4 @@ elements.selectLocation.addEventListener("click", () => {
   if (location) loadLocation(location);
 });
 
-searchLocations("Jakarta, Indonesia");
+searchLocations("Jakarta, Indonesia", true);
