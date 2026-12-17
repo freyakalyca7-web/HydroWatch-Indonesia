@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pemantauan curah hujan dan prakiraan debit sungai di Indonesia.">
+  <title>HydroWatch Indonesia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="eyebrow">HYDROLOGICAL MONITORING · INDONESIA</div>
+    <h1>🌧️ HydroWatch Indonesia</h1>
+    <p>Pemantauan curah hujan dan prakiraan debit sungai berbasis Open-Meteo dan GloFAS.</p>
+  </header>
+
+  <main>
+    <section class="location-panel" aria-labelledby="location-heading">
+      <div>
+        <h2 id="location-heading">Pilih lokasi</h2>
+        <p class="muted">Cari kota, kabupaten, atau kecamatan di Indonesia.</p>
+      </div>
+      <form id="search-form">
+        <label for="place-query">Nama wilayah</label>
+        <div class="search-row">
+          <input id="place-query" name="place" value="Jakarta, Indonesia" autocomplete="off" required>
+          <button type="submit" id="search-button">Cari lokasi</button>
+        </div>
+      </form>
+      <div id="results-wrap" hidden>
+        <label for="place-results">Hasil pencarian</label>
+        <div class="search-row">
+          <select id="place-results"></select>
+          <button type="button" id="select-location">Pilih lokasi</button>
+        </div>
+      </div>
+      <p class="muted small">Debit GloFAS adalah simulasi model pada sungai terdekat, bukan pengukuran sensor lokal.</p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">Memuat data awal…</div>
+
+    <section id="dashboard" hidden>
+      <div class="location-heading">
+        <h2 id="selected-place"></h2>
+        <p id="coordinates" class="muted"></p>
+      </div>
+
+      <div class="metrics">
+        <article class="metric-card">
+          <div class="metric-label">Curah hujan prakiraan</div>
+          <div class="metric-value" id="rain-metric">—</div>
+          <div class="metric-hint">Hari pertama tersedia</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Debit sungai prakiraan</div>
+          <div class="metric-value" id="flow-metric">—</div>
+          <div class="metric-hint">Sungai terdekat · m³/s</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">Indeks kewaspadaan</div>
+          <div class="metric-value" id="risk-metric">—</div>
+          <div class="metric-hint">Indeks relatif, bukan probabilitas banjir</div>
+        </article>
+      </div>
+
+      <div id="risk-message" class="notice" role="status"></div>
+      <p class="disclaimer">PENTING: indeks 0–100 adalah perbandingan persentil hujan dan debit terhadap riwayat di titik ini. Ini bukan probabilitas banjir atau peringatan resmi.</p>
+
+      <section class="content-card">
+        <h2>Prakiraan 7 hari</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tanggal</th><th>Hujan (mm)</th><th>Peluang hujan (%)</th><th>Debit (m³/s)</th></tr>
+            </thead>
+            <tbody id="forecast-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="charts">
+        <section class="content-card">
+          <h2>Curah hujan harian (mm)</h2>
+          <div id="rain-chart" class="chart"></div>
+        </section>
+        <section class="content-card">
+          <h2>Debit sungai harian (m³/s)</h2>
+          <div id="flow-chart" class="chart"></div>
+        </section>
+      </div>
+
+      <section class="content-card methodology">
+        <h2>Bagaimana indeks dihitung?</h2>
+        <p>Indeks adalah rata-rata persentil prakiraan curah hujan dan debit hari pertama yang tersedia, dibandingkan riwayat pada koordinat terpilih. Persentil tinggi berarti nilai relatif lebih tinggi daripada kondisi historis di titik tersebut.</p>
+        <p id="percentile-details"></p>
+        <p class="muted small">Sumber: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> dan <a href="https://open-meteo.com/en/docs/flood-api" target="_blank" rel="noreferrer">Global Flood API / GloFAS</a>. Validasi hasil dengan data pos hujan, AWLR, BPBD/BMKG, dan otoritas sungai setempat. Jangan gunakan prototipe ini sebagai dasar evakuasi.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <span>Data diminta langsung dari browser Anda ke Open-Meteo.</span>
+    <a href="https://github.com/freyakalyca7-web/HydroWatch-Indonesia" target="_blank" rel="noreferrer">Kode sumber</a>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
